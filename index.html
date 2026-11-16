@@ -222,7 +222,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
 
   <div class="talk"><b class="who">Mel</b>
     <svg class="face" id="face" viewBox="-21 -63 42 42" aria-hidden="true"></svg>
-    <div><p id="say" aria-live="polite">Hi, I'm Mel! Welcome to my island. I build circuit boards by day and hang stage lights by night. Visit all six buildings to fill your passport, and poke me when a ! pops up.</p><span class="mood" id="mood">Mood: Cheerful</span></div>
+    <div><p id="say" aria-live="polite">Hi, I'm Mel! Welcome to my island. I work on semiconductor devices and circuit boards by day and hang stage lights by night. Visit all six buildings to fill your passport, and poke me when a ! pops up.</p><span class="mood" id="mood">Mood: Cheerful</span></div>
   </div>
 
   <nav aria-label="Island passport">
@@ -245,7 +245,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <h2 id="headline">Lighthouse inbox open, recruiters welcome</h2>
       <p class="meta" id="weather">Weather: Sunny with a light solder haze.</p>
       <h3>Today on the island</h3>
-      <ul id="log"><li>Quiet so far. Something usually happens within a minute.</li></ul>
+      <ul id="log"><li>Quiet so far. Something happens about every five minutes.</li></ul>
     </div>
     <div class="status">
       <h3>How Mel is doing</h3>
@@ -262,7 +262,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <h2>Meet the islander</h2>
       <div class="card">
         <div>
-          <p>I'm Mel, a sophomore studying Electrical and Computer Engineering at USC Viterbi with a minor in Theatre. I like hardware you can hold: circuit boards, sensors, microfabricated devices, and the test setups that prove they work.</p>
+          <p>I'm Mel, a sophomore studying Electrical and Computer Engineering at USC Viterbi with a minor in Theatre. I like hardware you can hold: semiconductor devices made in the cleanroom, circuit boards, sensors, and the test setups that prove they work.</p>
           <p>I picked a school where I could be in a cleanroom in the morning and on a lighting catwalk at night. Both jobs come down to the same thing: getting power and signal exactly where they need to go.</p>
           <ul class="chips" aria-label="Off the clock">
             <li>Skateboarding</li><li>Roller coasters</li><li>Architectural lighting</li><li>History deep-dives</li><li>Exploring LA</li>
@@ -333,7 +333,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <p class="place">Lighthouse</p>
       <h2>Send a signal</h2>
       <div class="post">
-        <p>I'm looking for internships in hardware, microfabrication, and neurotech, and I'm always happy to talk boards, rockets, or lighting rigs.</p>
+        <p>I'm looking for internships in semiconductors, microfabrication, hardware, and neurotech, and I'm always happy to talk wafers, boards, rockets, or lighting rigs.</p>
         <ul class="links">
           <li><a href="mailto:mjpeng@usc.edu">Email<small>mjpeng@usc.edu</small></a></li>
           <li><a href="#resume">Resume<small>read it here</small></a></li>
@@ -371,7 +371,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
 
   var lines={
     about:"Town Hall. My islander card lives here. I'm from Vancouver and I study at USC.",
-    lab:"The Lab. Cleanrooms, brain probes, and thin films. Please don't touch the wafers.",
+    lab:"The Lab. This is semiconductor territory: cleanrooms, wafers, thin films, and brain probes. Please don't touch the wafers.",
     launchpad:"The Launch Pad. I wire up rockets and plasma experiments with my student teams.",
     workshop:"The Workshop. Everything in here I soldered, routed, or simulated myself.",
     theatre:"The Theatre. My favorite. So many lights, and I get to hang and program them.",
@@ -385,6 +385,11 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   var moods={happy:"Cheerful",focus:"In the zone",hyped:"Hyped",sleepy:"Sleepy",curious:"Curious"};
   var events=[
     ["I found a 10k resistor on the beach. Finders keepers.",{f:5,j:10}],
+    ["My oxide film came out of the PECVD right at target thickness. Chef's kiss.",{f:10,j:15}],
+    ["The spin coater flung photoresist a little too enthusiastically. Recoating.",{j:-10,f:5}],
+    ["I've been staring at a wafer under the microscope for an hour. The patterns are so pretty.",{f:15,e:-10}],
+    ["Deposition rate drifted again, so I logged it. Process control never sleeps.",{f:10}],
+    ["Gowned up for the cleanroom, then remembered I left my notes outside.",{j:-5,e:-5}],
     ["A seagull just flew off with my flux pen.",{j:-15}],
     ["The boba truck is docked at the pier. Be right back.",{e:20,j:10}],
     ["A box of fresh PCBs washed ashore. Unboxing time!",{j:15,f:10}],
@@ -399,13 +404,16 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   var headlines=[
     "Rocket lab reports all strain gauges accounted for",
     "Cleanroom forecast: 100% chance of bunny suits",
+    "Thin film lands on target thickness, islander celebrates",
+    "Islander insists silicon is the best element, cites wafers",
+    "Lithography alignment marks found exactly where they were left",
     "Islander routes entire board by hand, refuses to autoroute",
     "Theatre crew confirms the lights are, in fact, up",
     "Lighthouse inbox open, recruiters welcome",
     "New reference ruler measures everything except patience",
     "Plasma probe board survives another design review"
   ];
-  var weather=["Sunny with a light solder haze","Clear skies and a good launch window","Breezy, hold on to your wafers","Warm, with stage fog rolling in by evening"];
+  var weather=["Sunny with a light solder haze","Cleanroom-clear skies, not a particle in sight","Clear skies and a good launch window","Breezy, hold on to your wafers","Warm, with stage fog rolling in by evening"];
 
   var root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var say=document.getElementById("say"), volt=document.getElementById("volt"), count=document.getElementById("count");
@@ -453,7 +461,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   }
   volt.addEventListener("click",poke);
   volt.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); poke(); } });
-  setTimeout(happen,7000); setInterval(happen,24000);
+  setInterval(happen,300000);
 
   function route(){
     var id=location.hash.slice(1), room=pages.indexOf(id)>=0;
@@ -465,7 +473,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       var s=document.querySelector('.spot[href="#'+id+'"]'); if(s) walk(s);
       var done=ids.indexOf(id)>=0&&stamp(id);
       speak(done?lines[id]+" That's the whole island. Passport complete!":lines[id]); window.scrollTo(0,0);
-    } else if(!first){ speak("Back on the island. Where to next?"); window.scrollTo(0,0); if(Math.random()<.5) setTimeout(happen,1500); }
+    } else if(!first){ speak("Back on the island. Where to next?"); window.scrollTo(0,0); }
     first=false;
   }
   window.addEventListener("hashchange",route);
