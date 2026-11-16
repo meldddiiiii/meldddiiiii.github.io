@@ -57,10 +57,34 @@ h1{font-size:clamp(2.8rem,9vw,5.6rem);color:#fff;text-shadow:4px 4px 0 var(--ink
 @keyframes drift{to{transform:translateX(14px)}}
 
 /* dialog */
-.talk{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:22px 22px 16px;margin:-6px 0 0;min-height:92px}
+.talk{display:flex;gap:16px;align-items:center;position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:22px 22px 16px;margin:-6px 0 0;min-height:92px}
 .talk b.who{position:absolute;top:-16px;left:18px;background:var(--pop);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:1px 14px;font-family:var(--display);font-weight:400;font-size:1rem}
 .talk p{margin:0;font-weight:600;font-size:1.08rem}
 
+.face{flex:none;width:76px;height:76px;border:3px solid var(--ink);border-radius:50%;background:var(--sun)}
+.mood{display:inline-block;margin-top:8px;background:var(--ink);color:var(--sun);border-radius:999px;padding:1px 12px;font-weight:800;font-size:.82rem}
+.o2{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ex,.eye-shut{display:none}
+:root[data-mood="happy"] .ex-smile,:root[data-mood="hyped"] .ex-grin,:root[data-mood="focus"] .ex-flat,:root[data-mood="sleepy"] .ex-flat,:root[data-mood="curious"] .ex-o{display:inline}
+:root[data-mood="sleepy"] .eye-open{display:none}
+:root[data-mood="sleepy"] .eye-shut{display:inline}
+.bang{display:none}
+#volt.alert .bang{display:inline;animation:bob .5s ease-in-out infinite}
+#volt:focus-visible{outline:none}
+#volt:focus-visible .bob{filter:drop-shadow(0 0 4px var(--sun)) drop-shadow(0 0 4px var(--sun))}
+.news{display:grid;margin-bottom:8px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:20px 22px;margin-top:8px}
+body.room .news{display:none}
+.news h2{font-size:clamp(1.3rem,3vw,1.75rem);margin-bottom:6px}
+.news h3{font-size:1.05rem;margin:12px 0 6px}
+.news ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.95rem}
+.news li{border-left:5px solid var(--sun);padding-left:10px;white-space:pre-wrap}
+.status{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:14px;align-self:start}
+.status h3{margin-top:0}
+.meter{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;font-weight:800;font-size:.86rem;margin:8px 0}
+.meter i{display:block;height:14px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--grass);transition:width .5s}
+.meter:nth-of-type(2) b{background:var(--sea)}.meter:nth-of-type(3) b{background:var(--rose)}
+.status .meta{margin:8px 0 0;font-size:.78rem}
 /* passport nav */
 nav{position:sticky;top:0;z-index:5;padding:14px 0 10px}
 .pass{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--ink);border-radius:16px;padding:8px 12px;list-style:none;margin:0}
@@ -135,7 +159,7 @@ p{margin:0 0 .8em;max-width:65ch}
 footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:center}
 
 @media (max-width:680px){
-  .card,.post{grid-template-columns:1fr}
+  .card,.post,.news{grid-template-columns:1fr}
   .log li{grid-template-columns:1fr;gap:2px}
   .pass a span{display:none}.pass a{padding:4px}
   .map text{font-size:22px}
@@ -190,19 +214,16 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <rect class="lbl" x="-50" y="8" width="100" height="26" rx="13"/><text y="26">Lighthouse</text>
     </a>
 
-    <g id="volt" style="transform:translate(560px,312px)" aria-hidden="true">
-      <g class="bob">
-        <path class="o" d="M-5-6v8M5-6v8" fill="none"/>
-        <rect class="o" x="-7" y="-16" width="14" height="10" rx="2" fill="#9aa3c2"/>
-        <circle class="o" cy="-30" r="15" fill="var(--sun)"/>
-        <circle cx="-5" cy="-32" r="2.2" fill="var(--ink)"/><circle cx="5" cy="-32" r="2.2" fill="var(--ink)"/>
-        <path d="M-4-26q4 4 8 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-        <path class="night" d="M-24-30h-7M24-30h7M0-52v-7M-17-47l-5-5M17-47l5-5" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>
-      </g>
+    <g id="volt" style="transform:translate(590px,318px);cursor:pointer" tabindex="0" role="button" aria-label="Mel. Press to see what she is up to.">
+      <g class="bob"><g id="mapme" transform="scale(1.6)"></g></g>
+      <g transform="translate(0 -116)"><g class="bang"><circle class="o2" r="10" fill="var(--pop)"/><text y="5.5" style="fill:#fff;font-size:16px">!</text></g></g>
     </g>
   </svg>
 
-  <div class="talk"><b class="who">Volt</b><p id="say" aria-live="polite">Hi, I'm Volt, the island guide. Mel builds circuit boards by day and hangs stage lights by night. Visit all six buildings to fill your passport.</p></div>
+  <div class="talk"><b class="who">Mel</b>
+    <svg class="face" id="face" viewBox="-21 -63 42 42" aria-hidden="true"></svg>
+    <div><p id="say" aria-live="polite">Hi, I'm Mel! Welcome to my island. I build circuit boards by day and hang stage lights by night. Visit all six buildings to fill your passport, and poke me when a ! pops up.</p><span class="mood" id="mood">Mood: Cheerful</span></div>
+  </div>
 
   <nav aria-label="Island passport">
     <ol class="pass" id="pass">
@@ -217,6 +238,23 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <li><a href="#resume"><i style="border-style:solid;color:#fff">≡</i><span>Resume</span></a></li>
     </ol>
   </nav>
+
+  <aside class="news" aria-label="Island bulletin">
+    <div>
+      <p class="place">Island Bulletin, <span id="date">today</span></p>
+      <h2 id="headline">Lighthouse inbox open, recruiters welcome</h2>
+      <p class="meta" id="weather">Weather: Sunny with a light solder haze.</p>
+      <h3>Today on the island</h3>
+      <ul id="log"><li>Quiet so far. Something usually happens within a minute.</li></ul>
+    </div>
+    <div class="status">
+      <h3>How Mel is doing</h3>
+      <div class="meter"><span>Energy</span><i><b id="m-e" style="width:70%"></b></i></div>
+      <div class="meter"><span>Focus</span><i><b id="m-f" style="width:55%"></b></i></div>
+      <div class="meter"><span>Joy</span><i><b id="m-j" style="width:65%"></b></i></div>
+      <p class="meta">Visits, time of day, and island events change these.</p>
+    </div>
+  </aside>
 
   <main>
     <section id="about">
@@ -311,21 +349,73 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
     </section>
   </main>
   <div class="roomnav"><a class="btn" href="#island">← Back to the island</a><a class="btn" id="next" href="#lab">Next</a></div>
-  <footer>Inspired by Tomodachi Life. Built by Melodie Peng. Volt is on duty all day and all night.</footer>
+  <footer>Inspired by Tomodachi Life. Built by Melodie Peng.</footer>
 </div>
 
 <script>
 (function(){
+  var MEL='<path class="o" fill="#22223a" d="M-17-44Q-17-60 0-60Q17-60 17-44L18-16H-18z"/>'
+   +'<path class="o" d="M-4-4v8M4-4v8M-11-22l-6 12M11-22l6 12" fill="none"/>'
+   +'<path class="o" fill="#3d7be0" d="M-11-27h22l-2 23h-18z"/><path class="o2" d="M-5-23l1 16M0-23v16M5-23l-1 16" fill="none"/>'
+   +'<rect class="o" x="-13" y="-30" width="26" height="5" rx="2" fill="#5b93f0"/>'
+   +'<circle class="o" cy="-43" r="13" fill="#f7d2a6"/>'
+   +'<path class="o2" fill="#22223a" d="M0-57Q-15-58-14-40Q-9-46-5-55zM0-57Q15-58 14-40Q9-46 5-55z"/>'
+   +'<rect class="o2" x="-11" y="-48" width="22" height="9" rx="4" fill="#e9f1ff"/>'
+   +'<g class="eye-open" fill="var(--ink)"><circle cx="-5" cy="-43.5" r="2.3"/><circle cx="5" cy="-43.5" r="2.3"/></g>'
+   +'<path class="o2 eye-shut" d="M-7.5-43h5M2.5-43h5" fill="none"/>'
+   +'<path class="o2 ex ex-smile" d="M-4-36q4 4 8 0" fill="none"/>'
+   +'<g class="ex ex-grin"><rect class="o2" x="-5" y="-37" width="10" height="5" rx="2" fill="#fff"/><path d="M0-37v5" stroke="var(--ink)" stroke-width="1.2"/></g>'
+   +'<path class="o2 ex ex-flat" d="M-3-34.5h6" fill="none"/>'
+   +'<circle class="o2 ex ex-o" cy="-34.5" r="2" fill="#fff"/>';
+  document.getElementById("mapme").innerHTML=MEL; document.getElementById("face").innerHTML=MEL;
+
   var lines={
-    about:"Town Hall. This is where Mel keeps her islander card. She's an engineer from Vancouver, now at USC.",
+    about:"Town Hall. My islander card lives here. I'm from Vancouver and I study at USC.",
     lab:"The Lab. Cleanrooms, brain probes, and thin films. Please don't touch the wafers.",
-    launchpad:"The Launch Pad. Mel wires up rockets and plasma experiments with her student teams.",
-    workshop:"The Workshop. Everything in here was soldered, routed, or simulated by Mel.",
-    theatre:"The Theatre. My favorite. So many lights. Mel hangs and programs them.",
-    lighthouse:"The Lighthouse. Want to reach Mel? Send your signal from here."
+    launchpad:"The Launch Pad. I wire up rockets and plasma experiments with my student teams.",
+    workshop:"The Workshop. Everything in here I soldered, routed, or simulated myself.",
+    theatre:"The Theatre. My favorite. So many lights, and I get to hang and program them.",
+    lighthouse:"The Lighthouse. Want to reach me? Send your signal from here."
   };
-  var ids=Object.keys(lines), got={}, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var say=document.getElementById("say"), volt=document.getElementById("volt"), count=document.getElementById("count"), timer;
+  var ids=Object.keys(lines);
+  lines.resume="The Records Office. Here's my resume, hot off the printer.";
+  var pages=ids.concat(["resume"]);
+  var names={about:"Town Hall",lab:"The Lab",launchpad:"Launch Pad",workshop:"Workshop",theatre:"Theatre",lighthouse:"Lighthouse"};
+  var visit={about:{e:5},lab:{f:15},launchpad:{j:10,e:-5},workshop:{f:10},theatre:{j:20},lighthouse:{j:5}};
+  var moods={happy:"Cheerful",focus:"In the zone",hyped:"Hyped",sleepy:"Sleepy",curious:"Curious"};
+  var events=[
+    ["I found a 10k resistor on the beach. Finders keepers.",{f:5,j:10}],
+    ["A seagull just flew off with my flux pen.",{j:-15}],
+    ["The boba truck is docked at the pier. Be right back.",{e:20,j:10}],
+    ["A box of fresh PCBs washed ashore. Unboxing time!",{j:15,f:10}],
+    ["I stayed up re-routing one trace. Worth it.",{e:-25,f:15}],
+    ["Someone left the stage lights on. It was me.",{j:5,e:-5}],
+    ["I'm designing a roller coaster in my head again.",{j:10,f:-10}],
+    ["Skated a lap around the island. New record.",{e:-15,j:15}],
+    ["The oscilloscope says the signal is clean. Good day.",{f:10,j:10}],
+    ["Power nap under a tree: complete.",{e:30}],
+    ["The soldering iron was on all morning. I call it preheating.",{f:-5,j:5}]
+  ];
+  var headlines=[
+    "Rocket lab reports all strain gauges accounted for",
+    "Cleanroom forecast: 100% chance of bunny suits",
+    "Islander routes entire board by hand, refuses to autoroute",
+    "Theatre crew confirms the lights are, in fact, up",
+    "Lighthouse inbox open, recruiters welcome",
+    "New reference ruler measures everything except patience",
+    "Plasma probe board survives another design review"
+  ];
+  var weather=["Sunny with a light solder haze","Clear skies and a good launch window","Breezy, hold on to your wafers","Warm, with stage fog rolling in by evening"];
+
+  var root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var say=document.getElementById("say"), volt=document.getElementById("volt"), count=document.getElementById("count");
+  var moodEl=document.getElementById("mood"), log=document.getElementById("log"), next=document.getElementById("next");
+  var st={e:70,f:55,j:65}, got={}, pending=null, first=true, timer, logged=0;
+
+  var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+  document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  document.getElementById("headline").textContent=headlines[day%headlines.length];
+  document.getElementById("weather").textContent="Weather: "+weather[day%weather.length]+".";
 
   function speak(t){
     clearInterval(timer);
@@ -333,18 +423,38 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
     var i=0; say.textContent="";
     timer=setInterval(function(){ i+=2; say.textContent=t.slice(0,i); if(i>=t.length) clearInterval(timer); },18);
   }
+  function render(){
+    var m=pending?"curious":st.e<30?"sleepy":st.j>=80?"hyped":st.f>=75?"focus":"happy";
+    root.dataset.mood=m; moodEl.textContent="Mood: "+moods[m];
+    ["e","f","j"].forEach(function(k){ document.getElementById("m-"+k).style.width=st[k]+"%"; });
+    volt.classList.toggle("alert",!!pending);
+  }
+  function feel(d){ for(var k in d) st[k]=Math.max(5,Math.min(100,st[k]+d[k])); render(); }
   function stamp(id,quiet){
-    if(got[id]) return;
+    if(got[id]) return false;
     got[id]=1;
     var a=document.querySelector('#pass a[href="#'+id+'"]'); if(a) a.classList.add("got");
     var n=Object.keys(got).length; count.textContent=n+"/6 stamps";
-    if(n===ids.length && !quiet) speak("Passport complete! You've seen the whole island. The Lighthouse is the place to say hi.");
+    if(!quiet){ feel(visit[id]||{}); if(n===ids.length) return true; }
+    return false;
   }
-  function walk(spot){ volt.style.transform="translate("+(+spot.dataset.x+62)+"px,"+(+spot.dataset.y+12)+"px)"; }
+  function walk(spot){ volt.style.transform="translate("+(+spot.dataset.x+74)+"px,"+(+spot.dataset.y+12)+"px)"; }
+  function home(){ return !document.body.classList.contains("room"); }
 
-  lines.resume="The Records Office. Here is Mel's resume, hot off the printer."; var pages=ids.concat(["resume"]);
-  var names={about:"Town Hall",lab:"The Lab",launchpad:"Launch Pad",workshop:"Workshop",theatre:"Theatre",lighthouse:"Lighthouse"};
-  var next=document.getElementById("next"), first=true;
+  function happen(){ if(pending||!home()||document.hidden) return; pending=events[Math.floor(Math.random()*events.length)]; render(); }
+  function poke(){
+    if(pending){
+      var ev=pending; pending=null; speak(ev[0]); feel(ev[1]);
+      if(!logged) log.innerHTML=""; logged++;
+      var li=document.createElement("li");
+      li.textContent=new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})+"  "+ev[0];
+      log.insertBefore(li,log.firstChild); while(log.children.length>3) log.removeChild(log.lastChild);
+    } else speak("Nothing new right now. Pick a building, or hang around and something will happen.");
+  }
+  volt.addEventListener("click",poke);
+  volt.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); poke(); } });
+  setTimeout(happen,7000); setInterval(happen,24000);
+
   function route(){
     var id=location.hash.slice(1), room=pages.indexOf(id)>=0;
     document.body.classList.toggle("room",room);
@@ -353,34 +463,32 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       var n=ids[(ids.indexOf(id)+1)%ids.length];
       next.href="#"+n; next.textContent="Next: "+names[n]+" →";
       var s=document.querySelector('.spot[href="#'+id+'"]'); if(s) walk(s);
-      speak(lines[id]); if(ids.indexOf(id)>=0) stamp(id); window.scrollTo(0,0);
-    } else if(!first){ speak("Back on the island. Where to next?"); window.scrollTo(0,0); }
+      var done=ids.indexOf(id)>=0&&stamp(id);
+      speak(done?lines[id]+" That's the whole island. Passport complete!":lines[id]); window.scrollTo(0,0);
+    } else if(!first){ speak("Back on the island. Where to next?"); window.scrollTo(0,0); if(Math.random()<.5) setTimeout(happen,1500); }
     first=false;
   }
   window.addEventListener("hashchange",route);
 
   document.querySelectorAll(".spot").forEach(function(s){
     var id=s.getAttribute("href").slice(1);
-    s.addEventListener("click",function(e){
-      e.preventDefault(); walk(s);
-      setTimeout(function(){ location.hash=id; }, reduce?0:650);
-    });
+    s.addEventListener("click",function(e){ e.preventDefault(); walk(s); setTimeout(function(){ location.hash=id; }, reduce?0:650); });
     s.addEventListener("mouseenter",function(){ walk(s); });
   });
 
   var btn=document.getElementById("time");
   function setTime(night){
-    document.documentElement.dataset.time=night?"night":"day";
+    root.dataset.time=night?"night":"day";
     btn.textContent=night?"Switch to day":"Switch to night"; btn.setAttribute("aria-pressed",night);
   }
   btn.addEventListener("click",function(){
-    var night=document.documentElement.dataset.time!=="night"; setTime(night);
-    speak(night?"Lights up! Night is when the island looks its best.":"Good morning! Back to work.");
+    var night=root.dataset.time!=="night"; setTime(night); feel({e:night?-30:30});
+    speak(night?"Lights up! Night is when my island looks its best. I'm getting sleepy though.":"Good morning! Back to work.");
   });
 
-  function start(d){ (d.got||[]).forEach(function(id){stamp(id,true)}); if(d.night) setTime(true); }
+  function start(d){ (d.got||[]).forEach(function(id){stamp(id,true)}); if(d.night) setTime(true); if(d.st) st=d.st; render(); }
   var hot=window.claude&&window.claude.hot;
-  if(hot&&hot.snapshot) hot.snapshot(function(){ return {got:Object.keys(got),night:document.documentElement.dataset.time==="night"}; });
+  if(hot&&hot.snapshot) hot.snapshot(function(){ return {got:Object.keys(got),night:root.dataset.time==="night",st:st}; });
   if(hot&&hot.ready) hot.ready(start); else start((hot&&hot.data)||{});
   route();
 })();
