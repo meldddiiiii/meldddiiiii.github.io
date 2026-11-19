@@ -85,6 +85,58 @@ body.room .news{display:none}
 .meter b{display:block;height:100%;background:var(--grass);transition:width .5s}
 .meter:nth-of-type(2) b{background:var(--sea)}.meter:nth-of-type(3) b{background:var(--rose)}
 .status .meta{margin:8px 0 0;font-size:.78rem}
+/* case files */
+h3.sub{font-size:1.35rem;margin:26px 0 8px}
+.see{font-size:.92rem;font-weight:600}
+.see a,.inv a,.team a{font-weight:800;color:var(--sea-deep)}
+:root[data-time="night"] .see a,:root[data-time="night"] .inv a,:root[data-time="night"] .team a{color:#1c6f86}
+.files{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.files a{position:relative;display:grid;gap:6px;align-content:start;height:100%;text-decoration:none;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 14px 16px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.files a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.files .num{position:absolute;top:10px;right:14px;font-family:var(--display);font-size:1.4rem;color:var(--pop)}
+.files b{font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.15;padding-right:34px}
+.files span:last-child{font-size:.92rem}
+.toolbox{margin-top:8px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tgrid>div{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 14px}
+.tgrid h4{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pop)}
+.tgrid ul{margin:0;padding-left:18px;font-size:.92rem}
+.cgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.qinfo{background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:14px;transform:rotate(-1.2deg)}
+.qinfo h3{margin-bottom:8px}
+.qinfo dl{margin:0;display:grid;gap:8px;font-size:.9rem}
+.qinfo dt{font-weight:800}.qinfo dd{margin:0}
+.cbody{display:grid;gap:20px;min-width:0}
+.cbody h3{font-size:1.15rem;margin:0 0 6px}
+.cbody p{margin:0 0 10px}
+.findings{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:f}
+.findings li{counter-increment:f;display:grid;grid-template-columns:32px 1fr;gap:8px;max-width:72ch}
+.findings li::before{content:counter(f);width:26px;height:26px;border-radius:50%;background:var(--pop);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:8px 14px;min-width:160px}
+.stat .v{font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.8rem;font-weight:600;color:#5a6488}
+.next{background:#e3f5dc;border:3px dashed var(--ink);border-radius:14px;padding:12px 16px}
+.next h3::before{content:"Next quest · ";color:var(--grass-deep)}
+.next p:last-child{margin:0}
+.formula{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:10px 14px;font:700 .95rem ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.cap{font-size:.84rem;color:#5a6488;margin:6px 0 0;max-width:72ch}
+.tw{overflow-x:auto}
+.case table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.case th,.case td{padding:6px 14px;text-align:left;border-bottom:2px dashed #1b285030}
+.case th{background:var(--ink);color:#fff;font-weight:800}
+.case tr:last-child td{border-bottom:0}
+.pf{display:inline-block;min-width:24px;text-align:center;border:2px solid var(--ink);border-radius:6px;font-weight:800;font-size:.8rem}
+.pf.y{background:var(--grass)}.pf.n{background:var(--rose);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.84rem;font-weight:700;margin-bottom:6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c);border:2px solid var(--ink);vertical-align:-2px}
+.chart{overflow-x:auto;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 6px 0}
+.chart svg{display:block;width:100%;height:auto;min-width:520px}
+.chart text{fill:var(--ink);font:600 12px var(--body)}
+.chart .hit:focus{outline:none;stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font:600 .8rem/1.4 var(--body);padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap}
+.pcbgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.pcbgrid img{max-width:100%;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
 /* passport nav */
 nav{position:sticky;top:0;z-index:5;padding:14px 0 10px}
 .pass{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--ink);border-radius:16px;padding:8px 12px;list-style:none;margin:0}
@@ -159,7 +211,8 @@ p{margin:0 0 .8em;max-width:65ch}
 footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:center}
 
 @media (max-width:680px){
-  .card,.post,.news{grid-template-columns:1fr}
+  .card,.post,.news,.cgrid,.pcbgrid{grid-template-columns:1fr}
+  .qinfo{transform:none}
   .log li{grid-template-columns:1fr;gap:2px}
   .pass a span{display:none}.pass a{padding:4px}
   .map text{font-size:22px}
@@ -231,6 +284,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <li><a href="#island"><i style="border-style:solid;color:#fff">⌂</i><span>Island</span></a></li>
       <li><a href="#about"><i>★</i><span>Town Hall</span></a></li>
       <li><a href="#lab"><i>★</i><span>Lab</span></a></li>
+      <li><a href="#pecvd"><i style="border-style:solid;color:#fff">#</i><span>Case files</span></a></li>
       <li><a href="#launchpad"><i>★</i><span>Launch Pad</span></a></li>
       <li><a href="#workshop"><i>★</i><span>Workshop</span></a></li>
       <li><a href="#theatre"><i>★</i><span>Theatre</span></a></li>
@@ -279,16 +333,34 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
           </dl>
         </aside>
       </div>
+      <div class="toolbox">
+        <h3 class="sub">Toolbox</h3>
+        <div class="tgrid">
+          <div><h4>Deposition &amp; patterning</h4><ul><li>PECVD (SiO₂), following process travelers</li><li>DWL lithography, spin coating</li><li>HMDS priming, O₂ plasma ashing</li></ul></div>
+          <div><h4>Metrology &amp; test</h4><ul><li>Thin-film metrology: Filmetrics, Dektak</li><li>EIS (electrochemical impedance spectroscopy)</li></ul></div>
+          <div><h4>Assembly</h4><ul><li>Reflow and flip-chip assembly</li><li>Soldering</li></ul></div>
+          <div><h4>Electronics &amp; code</h4><ul><li>KiCad</li><li>C, C++; SPI, UART, I2C</li></ul></div>
+        </div>
+      </div>
     </section>
 
     <section id="lab">
       <p class="place">The Lab</p>
       <h2>Experience</h2>
       <ul class="log">
-        <li><span class="meta">Jul 2026 to now</span><div><h3>MEMS Engineer Intern</h3><span class="meta">Penceive Technologies, a stealth-stage neurotech startup developing an advanced brain probe</span><p>Ran a design of experiments on reflow that got connector and flip-chip attachment to about 99% bridge-free pins. Ran accelerated lifetime testing on polymer microelectrode arrays, validating about 80 days of real-time-equivalent stability.</p></div></li>
+        <li><span class="meta">Jul 2026 to now</span><div><h3>MEMS Engineer Intern</h3><span class="meta">Penceive Technologies, a stealth-stage neurotech startup developing an advanced brain probe</span><p>Ran a design of experiments on reflow that got connector and flip-chip attachment to about 99% bridge-free pins. Ran accelerated lifetime testing on polymer microelectrode arrays, validating about 80 days of real-time-equivalent stability.</p><p class="see">See <a href="#reflow">case file 03</a> and <a href="#soak">case file 04</a>.</p></div></li>
         <li><span class="meta">Nov 2026 to now</span><div><h3>Undergraduate Researcher</h3><span class="meta">OpenNerve, an open-source implantable neuromodulation platform</span><p>Validating and testing the development board, a bench version of the implantable pulse generator.</p></div></li>
-        <li><span class="meta">Mar 2026 to now</span><div><h3>Cleanroom Student Assistant</h3><span class="meta">USC John O'Brien Nanofabrication Laboratory</span><p>Deposited silicon dioxide thin films by PECVD, verified thickness with Filmetrics and Dektak, tracked deposition rate drift across summer runs, and patterned wafers with direct-write lithography.</p></div></li>
+        <li><span class="meta">Mar 2026 to now</span><div><h3>Cleanroom Student Assistant</h3><span class="meta">USC John O'Brien Nanofabrication Laboratory</span><p>Deposited silicon dioxide thin films by PECVD, verified thickness with Filmetrics and Dektak, tracked deposition rate drift across summer runs, and patterned wafers with direct-write lithography.</p><p class="see">See <a href="#pecvd">case file 01</a> and <a href="#litho">case file 02</a>.</p></div></li>
         <li><span class="meta">Earlier</span><div><h3>Intern</h3><span class="meta">Union Semiconductor</span><p>PCB assembly, RS485 diagnostics, and bench testing.</p></div></li>
+      </ul>
+      <h3 class="sub">Case files</h3>
+      <p>Deeper write-ups of my process and hardware work, with the data behind them.</p>
+      <ul class="files">
+        <li><a href="#pecvd"><span class="num">01</span><span class="quest">Cleanroom</span><b>PECVD calibration and deposition-rate drift</b><span>33 runs of SiO₂ data, a 26% rate jump traced to a recipe change, and three log bugs found.</span></a></li>
+        <li><a href="#litho"><span class="num">02</span><span class="quest">Cleanroom</span><b>Exposure dose matrix and overlay alignment</b><span>Dose tests that set 66 mW for Layer 1, plus four-point overlay alignment on the direct-write laser.</span></a></li>
+        <li><a href="#reflow"><span class="num">03</span><span class="quest">Assembly</span><b>Reflow DOE for connector and flip-chip attachment</b><span>A design of experiments that took connector yield from about 80% to 99%.</span></a></li>
+        <li><a href="#soak"><span class="num">04</span><span class="quest">Reliability</span><b>Accelerated soak testing of electrode arrays</b><span>43 days in warm saline with EIS tracking, for about 80 days of real-time-equivalent stability.</span></a></li>
+        <li><a href="#pcb"><span class="num">05</span><span class="quest">Electronics</span><b>Langmuir probe sweep and current-sense board</b><span>A KiCad plasma diagnostic board with an OPA454 bias sweep and INA149 current sense.</span></a></li>
       </ul>
     </section>
 
@@ -297,7 +369,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <h2>Teams</h2>
       <div class="teams">
         <div class="team"><h3>USC Rocket Propulsion Lab</h3><span class="meta">Avionics &amp; DAQ Engineer, since November 2025</span><p>Wrote a C++ rangefinder driver for the bare-metal flight computer. Now building miliDAQ, a strain-gauge data acquisition system.</p></div>
-        <div class="team"><h3>USC ASPEN</h3><span class="meta">Diagnostics Engineer, since February 2026</span><p>Plasma diagnostics electronics for the Advanced Spacecraft Propulsion and Energy Lab, including a high-voltage Langmuir probe board in KiCad.</p></div>
+        <div class="team"><h3>USC ASPEN</h3><span class="meta">Diagnostics Engineer, since February 2026</span><p>Plasma diagnostics electronics for the Advanced Spacecraft Propulsion and Energy Lab, including a high-voltage Langmuir probe board in KiCad (<a href="#pcb">case file 05</a>).</p></div>
         <div class="team"><h3>Formula Electric</h3><span class="meta">PCB design</span><p>Board design in KiCad for the electric race car.</p></div>
       </div>
     </section>
@@ -311,7 +383,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="14" width="38" height="16" fill="var(--grass)" stroke="var(--ink)" stroke-width="2.5"/><path d="M9 14v7M15 14v5M21 14v7M27 14v5M33 14v7" stroke="var(--ink)" stroke-width="2.5"/></svg>
           <span class="quest">Active quest</span><h3>PCB reference ruler</h3><p>My first Altium Designer board: a ruler that doubles as a footprint and package reference.</p></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 40V16" stroke="var(--ink)" stroke-width="3"/><circle cx="22" cy="11" r="7" fill="var(--rose)" stroke="var(--ink)" stroke-width="2.5"/><path d="M8 40h28" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
-          <span class="quest">Active quest</span><h3>Single Langmuir probe board</h3><p>A KiCad design for the ASPEN PCB competition that biases a plasma probe and reads back its current.</p></li>
+          <span class="quest">Active quest</span><h3>Single Langmuir probe board</h3><p>A KiCad design for the ASPEN PCB competition that biases a plasma probe and reads back its current. <a href="#pcb">Read the case file</a>.</p></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="var(--sea)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="22" cy="22" rx="19" ry="7" fill="none" stroke="var(--ink)" stroke-width="2.5" transform="rotate(-25 22 22)"/><circle cx="38" cy="13" r="3" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/></svg>
           <span class="quest done">Completed</span><h3>Satellite pass simulation</h3><p>Modeled a sun-synchronous orbit over Canadian ground stations in GMAT, with contact analysis and plots in Python.</p></li>
       </ul>
@@ -341,6 +413,179 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
         </ul>
       </div>
     </section>
+    <section id="pecvd" class="case">
+      <p class="place">Case file 01 · Cleanroom</p>
+      <h2>PECVD calibration and deposition-rate drift analysis</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>USC John O'Brien Nanofabrication Lab</dd></div>
+          <div><dt>Role</dt><dd>Cleanroom Student Assistant</dd></div>
+          <div><dt>Tools</dt><dd>Oxford PECVD, Filmetrics, Dektak</dd></div>
+          <div><dt>Film</dt><dd>SiO₂ on p-Si coupons, 300 nm target</dd></div>
+          <div><dt>Log</dt><dd>33 measured SiO₂ runs, Jul 2025 to Jul 2026</dd></div>
+          <div><dt>When</dt><dd>Summer 2026</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <div>
+            <h3>What I did</h3>
+            <p>I deposited SiO₂ films to a 300 nm target following the lab's full PECVD traveler: cleave p-type Si into 10 × 10 mm coupons, solvent clean (acetone, IPA, N₂), run a 20-minute chamber clean, deposit, then verify thickness and uniformity with Filmetrics and Dektak. My Summer 2026 runs came in at 0.84 to 0.88 nm/s, and I logged each one in the lab's calibration log and NEMO records so other users could plan accurate depositions.</p>
+            <p>I then went back through the full shared log and treated it as a process-control dataset: one rate per run (thickness ÷ deposition time), plotted against date and recipe.</p>
+          </div>
+          <div>
+            <div class="legend"><span style="--c:#ff7a3d">SiO₂, "translated" recipe</span><span style="--c:#2a78d6">SiO₂, Standard recipe</span></div>
+            <div class="chart" id="c-sio2"></div>
+            <p class="cap">SiO₂ deposition rate per run from F20 thickness. Dashed lines are each recipe's mean. Hover or tab to a point for the run.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v">0.680 ± 0.022</div><div class="l">nm/s, translated recipe (n = 8)</div></div>
+            <div class="stat"><div class="v">0.855 ± 0.019</div><div class="l">nm/s, Standard recipe (n = 25)</div></div>
+          </div>
+          <div>
+            <h3>Findings</h3>
+            <ol class="findings">
+              <li>The SiO₂ rate jumped 26%, from 0.680 to 0.855 nm/s, in late January 2026. The jump lines up exactly with the switch from the "translated" recipe to the Standard recipe, so it is a recipe change rather than slow tool drift. Within the Standard recipe the rate holds to 2.2% (1σ) over five months.</li>
+              <li>The time calculator lagged the tool. It still assumed 0.82 nm/s, so 365 s runs came out at 315.7 nm on average, 5.2% over target (n = 11). Once the time was cut to 345 s, five runs averaged 296.0 nm, 1.3% under.</li>
+              <li>The log had data-integrity bugs. From June 2026, ellipsometer thicknesses were entered in Å in a column labeled nm (3,524 entered where 352.4 nm was meant), so any formula reading them is off by 10×. The "ellipsometer" SiO₂ rate column actually pulls from the F20 cells, so it silently repeats the F20 numbers. Sample IDs S39 to S51 were also reused for different runs.</li>
+            </ol>
+          </div>
+          <div class="tw">
+            <h3>F20 vs. ellipsometer agreement</h3>
+            <table>
+              <tr><th>Film</th><th>n</th><th>405 nm</th><th>633 nm</th><th>830 nm</th></tr>
+              <tr><td>SiO₂</td><td>17</td><td>27.8</td><td>24.2</td><td>50.4</td></tr>
+            </table>
+            <p class="cap">Mean |ellipsometer − F20| in nm across SiO₂ runs, after converting the Å entries. The 830 nm channel disagrees most, so 633 nm is the better cross-check for oxide.</p>
+          </div>
+          <div class="next"><h3>Next experiment</h3><p>The recipe sheet lists 0.87 nm/s on 10 mm coupons but 0.826 nm/s on 3-inch wafers, about 5% lower. I'd map thickness across a full 3-inch wafer with the Dektak to see whether that gap is edge-to-center nonuniformity, then set deposition time by substrate size. On the sheet side: put units in every header, add a validation rule that rejects thickness entries above 1000, and make lot IDs unique.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="litho" class="case">
+      <p class="place">Case file 02 · Cleanroom</p>
+      <h2>Exposure dose matrix and overlay alignment</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>USC John O'Brien Nanofabrication Lab</dd></div>
+          <div><dt>Tool</dt><dd>Direct-write laser lithography (maskless)</dd></div>
+          <div><dt>Resist</dt><dd>AZ1512, AZ1518</dd></div>
+          <div><dt>Substrates</dt><dd>Si, SiO₂ on Si</dd></div>
+          <div><dt>With</dt><dd>Process supervisor</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <div>
+            <h3>Dose test</h3>
+            <p>I set up an exposure job by entering substrate type and size, die size, and the row and column count. On test coupons I ran a series/matrix job so each die received a different laser power, developed, and read off which die resolved cleanly. That set 66 mW for Layer 1.</p>
+            <p>The first Layer 1 exposure on an SiO₂ coupon failed, so I went back and ran dose tests on SiO₂ itself with both AZ1512 and AZ1518 before exposing real samples. The next real sample passed at 66 mW.</p>
+          </div>
+          <div class="tw">
+            <table>
+              <tr><th>Sample</th><th>Substrate</th><th>Resist</th><th>Job</th><th>Power</th><th>Pass</th></tr>
+              <tr><td>1</td><td>Si</td><td>AZ1512</td><td>Dose test</td><td>matrix</td><td><span class="pf y">Y</span></td></tr>
+              <tr><td>2</td><td>SiO₂/Si</td><td>AZ1512</td><td>Layer 1</td><td>66 mW</td><td><span class="pf n">N</span></td></tr>
+              <tr><td>M1</td><td>SiO₂/Si</td><td>AZ1512</td><td>Dose test</td><td>matrix</td><td><span class="pf y">Y</span></td></tr>
+              <tr><td>M2</td><td>SiO₂/Si</td><td>AZ1518</td><td>Dose test</td><td>matrix</td><td><span class="pf y">Y</span></td></tr>
+              <tr><td>Real 1</td><td>device</td><td>AZ1512</td><td>Layer 1</td><td>66 mW</td><td><span class="pf y">Y</span></td></tr>
+            </table>
+          </div>
+          <div>
+            <h3>Overlay alignment</h3>
+            <p>I located existing alignment marks at the pattern corners with the tool camera, entered their design coordinates, then clicked the same four points on the real substrate. The tool fits a shift and rotation between the two point sets and corrects the whole exposure to match the sample.</p>
+            <p>Tool habits I learned: plastic tweezers only, vacuum-hold the substrate, and set the z-limit just above substrate thickness, since it caps how far the write head travels and a wrong value crashes the head into the wafer.</p>
+          </div>
+          <div class="next"><h3>Next experiment</h3><p>Add a focus axis to the dose matrix (dose × focus) and measure critical dimension per die on a profilometer or SEM instead of a pass/fail read, so the process window has numbers on both sides.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflow" class="case">
+      <p class="place">Case file 03 · Assembly</p>
+      <h2>Reflow DOE for connector and flip-chip attachment</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>Stealth-mode neurotech startup</dd></div>
+          <div><dt>Parts</dt><dd>Omnetics connector and flip-chip electrode array on interposer boards</dd></div>
+          <div><dt>Unit</dt><dd>1 connector on 1 board</dd></div>
+          <div><dt>Result</dt><dd>~80% → ~99% yield</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <p>Solder bridging between fine-pitch pads was the main failure when attaching an Omnetics connector and a flip-chip electrode array to small interposer boards. I ran a design of experiments to eliminate it. Each experimental unit was one connector on one board, scored pass or fail, and I changed one factor at a time against a fixed baseline, which took connector yield from about 80% to 99%.</p>
+          <div class="tw">
+            <table>
+              <tr><th>Factor</th><th>What it controls</th></tr>
+              <tr><td>Reflow temperature</td><td>Peak joint temperature</td></tr>
+              <tr><td>Tinning</td><td>How much solder sits on each pad before reflow</td></tr>
+              <tr><td>Flux volume</td><td>Wetting vs. residue and bridging</td></tr>
+              <tr><td>Bake time</td><td>Time at temperature</td></tr>
+            </table>
+            <p class="cap">Factor levels and the final recipe are proprietary and left out.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v">~80%</div><div class="l">assembly yield at baseline</div></div>
+            <div class="stat"><div class="v">~99%</div><div class="l">assembly yield on the final recipe</div></div>
+            <div class="stat"><div class="v">4</div><div class="l">factors varied one at a time</div></div>
+          </div>
+          <div class="next"><h3>Next experiment</h3><p>One-factor-at-a-time misses interactions, such as flux amount mattering more at lower temperature. A 2<sup>4−1</sup> fractional factorial covers all four factors in 8 runs and separates main effects from two-way interactions. I'd also score each pin rather than each connector, which turns one pass/fail into dozens of data points per board.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soak" class="case">
+      <p class="place">Case file 04 · Reliability</p>
+      <h2>Accelerated soak testing of electrode arrays</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>Stealth-mode neurotech startup</dd></div>
+          <div><dt>Device</dt><dd>Polymer microelectrode arrays, 2 designs</dd></div>
+          <div><dt>Medium</dt><dd>PBS (phosphate-buffered saline)</dd></div>
+          <div><dt>Duration</dt><dd>43 days, 12 timepoints</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <div>
+            <h3>Method</h3>
+            <p>Arrays from two designs were held in PBS, which mimics the salt content of body fluid, at elevated temperature to speed up aging. I tracked impedance magnitude and phase with EIS at log-spaced intervals: 4 hours, then days 1, 4, 6, 11, 12, 18, 25, 32, 36 and 43, with more points early when changes are fastest. An electrode fails when its impedance falls below 50% of its starting value: a drop means saline has found a leakage path through the insulation.</p>
+          </div>
+          <div>
+            <div class="formula">AF = 2^((T_soak − 37 °C) / 10) · equivalent days at 37 °C = soak days × AF</div>
+            <p class="cap">Each 10 °C above body temperature roughly doubles the rate of the reactions that degrade the insulation (the Q10 = 2 convention used in ASTM F1980). So a soak 20 °C above body temperature ages the arrays about 4× faster.</p>
+          </div>
+          <div>
+            <div class="legend"><span style="--c:#2a78d6">Impedance, % of day 0</span></div>
+            <div class="chart" id="c-soak"></div>
+            <p class="cap">One representative array, impedance magnitude at a single EIS test frequency, normalized to day 0; absolute values withheld. Dashed line is the 50% failure threshold.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v">±25%</div><div class="l">band held through day 25</div></div>
+            <div class="stat"><div class="v">≈ day 38</div><div class="l">crossed failure line (interpolated)</div></div>
+            <div class="stat"><div class="v">~80 days</div><div class="l">real-time-equivalent stability, vs. a 3-month target</div></div>
+          </div>
+          <div class="next"><h3>Next experiment</h3><p>Run the same arrays at two or three soak temperatures. The failure time at each temperature lets you fit the acceleration factor directly instead of assuming Q10 = 2. Cross-section failed arrays to tell delamination from water uptake through the insulation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pcb" class="case">
+      <p class="place">Case file 05 · Electronics</p>
+      <h2>Single Langmuir probe sweep and current-sense board</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>USC ASPEN Lab, PCB competition</dd></div>
+          <div><dt>Tool</dt><dd>KiCad</dd></div>
+          <div><dt>Board</dt><dd>2-layer, through-hole + SOIC</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <div class="pcbgrid">
+            <div>
+              <p>A plasma diagnostic board. A function-generator input drives an OPA454 high-voltage op-amp stage that sweeps the probe bias. Probe current flows through a 100 Ω shunt, and an INA149 high-common-mode difference amplifier reads the voltage across it for the DAQ. ±12 V rails come from Zener regulators (1N4742A) with local decoupling.</p>
+              <p>Two design problems: I kept the OPA454 inside its 50 mA output limit by scaling the feedback divider up 1000× and adding thermal vias for about 2 W of dissipation. The INA149 lets the DAQ read probe current at about 35 V common mode, well outside the DAQ's ±10.4 V input range.</p>
+              <p>It ties back to process work: plasma density and electron temperature are what set deposition and etch behavior in tools like the PECVD in case file 01.</p>
+            </div>
+            <img src="pcb-render.png" alt="3D render of the Langmuir probe PCB with screw terminals, OPA454 and INA149">
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="resume">
       <p class="place">Records Office</p>
       <h2>Resume</h2>
@@ -348,8 +593,9 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <img src="resume.png" alt="One-page resume of Melodie Peng covering education at USC, work experience, extracurricular teams, and skills." style="display:block;width:100%;max-width:820px;height:auto;margin:0 auto;border:3px solid var(--ink);border-radius:8px;background:#fff">
     </section>
   </main>
-  <div class="roomnav"><a class="btn" href="#island">← Back to the island</a><a class="btn" id="next" href="#lab">Next</a></div>
-  <footer>Inspired by Tomodachi Life. Built by Melodie Peng.</footer>
+  <div class="roomnav"><a class="btn" id="back" href="#island">← Back to the island</a><a class="btn" id="next" href="#lab">Next</a></div>
+  <div class="tip" id="tip"></div>
+  <footer>PECVD charts use every run in the USC Nanofab calibration log with a measured thickness. Startup data is normalized or described without values to protect confidential process information.<br>Inspired by Tomodachi Life. Built by Melodie Peng.</footer>
 </div>
 
 <script>
@@ -379,7 +625,14 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   };
   var ids=Object.keys(lines);
   lines.resume="The Records Office. Here's my resume, hot off the printer.";
-  var pages=ids.concat(["resume"]);
+  var cases=["pecvd","litho","reflow","soak","pcb"];
+  var cnames={pecvd:"PECVD",litho:"Lithography",reflow:"Reflow DOE",soak:"Soak testing",pcb:"Langmuir board"};
+  lines.pecvd="Case file 01. My PECVD runs, and the time I played detective on the lab's calibration log.";
+  lines.litho="Case file 02. Dose tests and alignment marks on the direct-write laser. Plastic tweezers only!";
+  lines.reflow="Case file 03. Solder bridges were my nemesis, so I ran experiments until they gave up.";
+  lines.soak="Case file 04. I gave electrode arrays a very long, very warm saltwater bath, for science.";
+  lines.pcb="Case file 05. My plasma probe board. Plasma is the same stuff that runs the PECVD!";
+  var pages=ids.concat(["resume"]).concat(cases), back=document.getElementById("back");
   var names={about:"Town Hall",lab:"The Lab",launchpad:"Launch Pad",workshop:"Workshop",theatre:"Theatre",lighthouse:"Lighthouse"};
   var visit={about:{e:5},lab:{f:15},launchpad:{j:10,e:-5},workshop:{f:10},theatre:{j:20},lighthouse:{j:5}};
   var moods={happy:"Cheerful",focus:"In the zone",hyped:"Hyped",sleepy:"Sleepy",curious:"Curious"};
@@ -468,9 +721,17 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
     document.body.classList.toggle("room",room);
     pages.forEach(function(k){ document.getElementById(k).classList.toggle("on",room&&k===id); });
     if(room){
-      var n=ids[(ids.indexOf(id)+1)%ids.length];
-      next.href="#"+n; next.textContent="Next: "+names[n]+" →";
-      var s=document.querySelector('.spot[href="#'+id+'"]'); if(s) walk(s);
+      var ci=cases.indexOf(id);
+      if(ci>=0){
+        var cn=cases[(ci+1)%cases.length];
+        back.href="#lab"; back.textContent="← Back to the Lab";
+        next.href="#"+cn; next.textContent="Next case file: "+cnames[cn]+" →";
+      } else {
+        var n=ids[(ids.indexOf(id)+1)%ids.length];
+        back.href="#island"; back.textContent="← Back to the island";
+        next.href="#"+n; next.textContent="Next: "+names[n]+" →";
+      }
+      var s=document.querySelector('.spot[href="#'+(ci>=0?"lab":id)+'"]'); if(s) walk(s);
       var done=ids.indexOf(id)>=0&&stamp(id);
       speak(done?lines[id]+" That's the whole island. Passport complete!":lines[id]); window.scrollTo(0,0);
     } else if(!first){ speak("Back on the island. Where to next?"); window.scrollTo(0,0); }
@@ -493,6 +754,42 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
     var night=root.dataset.time!=="night"; setTime(night); feel({e:night?-30:30});
     speak(night?"Lights up! Night is when my island looks its best. I'm getting sleepy though.":"Good morning! Back to work.");
   });
+
+
+  // case file charts
+  var D=[["2025-07-23","S1",0.647,236,365,0],["2025-07-29","S2",0.652,238,365,0],["2025-07-29","S3",0.69,252,365,0],["2025-08-05","S4",0.696,254,365,0],["2026-01-21","S12",0.668,244,365,0],["2026-01-24","S13",0.682,249,365,0],["2026-01-25","S15",0.699,255,365,0],["2026-01-26","S16",0.704,257,365,0],["2026-01-29","S19",0.827,311,376,1],["2026-01-30","S20",0.846,318,376,1],["2026-02-28","S22",0.822,309,376,1],["2026-02-28","S23",0.84,316,376,1],["2026-03-07","S27",0.822,309,376,1],["2026-03-07","S28",0.856,322,376,1],["2026-03-21","S30",0.862,324,376,1],["2026-03-21","S31",0.872,328,376,1],["2026-03-21","S32",0.832,313,376,1],["2026-03-28","S34",0.874,319,365,1],["2026-03-28","S35",0.871,318,365,1],["2026-04-04","S37",0.849,310,365,1],["2026-04-04","S38",0.866,316,365,1],["2026-04-11","S40",0.844,308,365,1],["2026-04-18","S42",0.855,312,365,1],["2026-04-18","S43",0.866,316,365,1],["2026-04-25","S45",0.858,313,365,1],["2026-04-30","S48",0.86,314,365,1],["2026-05-09","S50",0.879,321,365,1],["2026-05-09","S51",0.893,326,365,1],["2026-06-08","S55",0.835,288,345,1],["2026-06-10","S56",0.87,300,345,1],["2026-06-18","S48",0.87,300,345,1],["2026-07-02","S50",0.875,302,345,1],["2026-07-13","S51",0.841,290,345,1]];
+  var SOAK=[[0,1200],[0.17,1000],[1,1200],[4,1300],[6,1500],[11,1300],[12,1300],[18,1200],[25,1300],[32,1100],[36,790],[43,190]];
+  var C1="#2a78d6",C2="#ff7a3d",NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function txt(p,a,v){el("text",a,p).textContent=v}
+  function chart(id,o){
+    var W=820,H=300,m={l:62,r:20,t:16,b:38},host=document.getElementById(id);
+    var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":o.label},host);
+    var X=function(v){return m.l+(v-o.xd[0])/(o.xd[1]-o.xd[0])*(W-m.l-m.r)}, Y=function(v){return H-m.b-(v-o.yd[0])/(o.yd[1]-o.yd[0])*(H-m.t-m.b)};
+    o.yt.forEach(function(t){el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:"#1b285022"},s);txt(s,{x:m.l-10,y:Y(t)+4,"text-anchor":"end"},o.yf(t))});
+    o.xt.forEach(function(t,i){txt(s,{x:X(t),y:H-m.b+22,"text-anchor":"middle"},o.xl[i])});
+    var cy=m.t+(H-m.t-m.b)/2; txt(s,{x:16,y:cy,"text-anchor":"middle",transform:"rotate(-90 16 "+cy+")"},o.yn);
+    (o.refs||[]).forEach(function(r){el("line",{x1:X(r.x0),x2:X(r.x1),y1:Y(r.y),y2:Y(r.y),stroke:r.c,"stroke-width":2,"stroke-dasharray":"6 5"},s);txt(s,{x:r.tx,y:Y(r.y)+r.dy,"text-anchor":r.a||"start",style:"fill:"+r.c},r.t)});
+    if(o.line) el("polyline",{points:o.pts.map(function(p){return X(p.x)+","+Y(p.y)}).join(" "),fill:"none",stroke:C1,"stroke-width":2.5},s);
+    o.pts.forEach(function(p){
+      el("circle",{cx:X(p.x),cy:Y(p.y),r:5.5,fill:p.c,stroke:"#1b2850","stroke-width":1.8},s);
+      var h=el("circle",{class:"hit",cx:X(p.x),cy:Y(p.y),r:12,fill:"transparent",tabindex:0},s);
+      function show(){tip.innerHTML=p.tip;tip.style.opacity=1;var b=h.getBoundingClientRect();tip.style.left=(b.left+scrollX+18)+"px";tip.style.top=(b.top+scrollY-10)+"px"}
+      function hide(){tip.style.opacity=0}
+      h.addEventListener("mouseenter",show);h.addEventListener("focus",show);h.addEventListener("mouseleave",hide);h.addEventListener("blur",hide);
+    });
+  }
+  var t0=Date.parse("2025-07-01"),dx=function(d){return (Date.parse(d)-t0)/864e5};
+  var mx=["2025-07-01","2025-09-01","2025-11-01","2026-01-01","2026-03-01","2026-05-01","2026-07-01"].map(dx);
+  chart("c-sio2",{label:"SiO2 deposition rate per run, nm per second, July 2025 to July 2026",yn:"nm / s",
+    pts:D.map(function(r){return {x:dx(r[0]),y:r[2],c:r[5]?C1:C2,tip:r[1]+" · "+r[0]+"<br>"+r[3]+" nm in "+r[4]+" s<br>"+r[2].toFixed(3)+" nm/s"}}),
+    xd:[0,dx("2026-07-20")],yd:[0.6,0.92],yt:[0.6,0.7,0.8,0.9],yf:function(v){return v.toFixed(1)},xt:mx,xl:["Jul 25","Sep 25","Nov 25","Jan 26","Mar 26","May 26","Jul 26"],
+    refs:[{y:0.68,c:"#d4561f",x0:0,x1:dx("2026-01-27"),tx:66,dy:18,t:"mean 0.680"},{y:0.855,c:C1,x0:dx("2026-01-29"),x1:dx("2026-07-20"),tx:X0(),dy:4,a:"end",t:"mean 0.855"}]});
+  function X0(){return 62+(dx("2026-01-29")-0)/dx("2026-07-20")*(820-62-20)-10}
+  chart("c-soak",{label:"Electrode impedance as percent of day zero over 43 days of soak",yn:"% of day-0 impedance",line:1,
+    pts:SOAK.map(function(p){var y=Math.round(p[1]/1200*100);return {x:p[0],y:y,c:C1,tip:"Day "+p[0]+"<br>"+y+"% of day 0"}}),
+    xd:[0,44],yd:[0,140],yt:[0,25,50,75,100,125],yf:function(v){return v+"%"},xt:[0,6,12,18,25,32,38,43],xl:["d0","d6","d12","d18","d25","d32","d38","d43"],
+    refs:[{y:50,c:"#e0527f",x0:0,x1:44,tx:66,dy:18,t:"failure: 50% of initial"}]});
 
   function start(d){ (d.got||[]).forEach(function(id){stamp(id,true)}); if(d.night) setTime(true); if(d.st) st=d.st; render(); }
   var hot=window.claude&&window.claude.hot;
