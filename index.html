@@ -578,7 +578,6 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
             <div>
               <p>A plasma diagnostic board. A function-generator input drives an OPA454 high-voltage op-amp stage that sweeps the probe bias. Probe current flows through a 100 Ω shunt, and an INA149 high-common-mode difference amplifier reads the voltage across it for the DAQ. ±12 V rails come from Zener regulators (1N4742A) with local decoupling.</p>
               <p>Two design problems: I kept the OPA454 inside its 50 mA output limit by scaling the feedback divider up 1000× and adding thermal vias for about 2 W of dissipation. The INA149 lets the DAQ read probe current at about 35 V common mode, well outside the DAQ's ±10.4 V input range.</p>
-              <p>It ties back to process work: plasma density and electron temperature are what set deposition and etch behavior in tools like the PECVD in case file 01.</p>
             </div>
             <img src="pcb-render.png" alt="3D render of the Langmuir probe PCB with screw terminals, OPA454 and INA149">
           </div>
