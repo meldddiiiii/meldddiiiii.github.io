@@ -137,6 +137,10 @@ h3.sub{font-size:1.35rem;margin:26px 0 8px}
 .tip{position:absolute;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font:600 .8rem/1.4 var(--body);padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap}
 .pcbgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
 .pcbgrid img{max-width:100%;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+.bul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;max-width:70ch}
+.bul li{font-size:.95rem}
+.synced{font-weight:800;font-size:.8rem;color:#5a6488;margin:-6px 0 10px}
+.inv .meta{font-size:.8rem}
 /* passport nav */
 nav{position:sticky;top:0;z-index:5;padding:14px 0 10px}
 .pass{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--ink);border-radius:16px;padding:8px 12px;list-style:none;margin:0}
@@ -175,8 +179,8 @@ p{margin:0 0 .8em;max-width:65ch}
 
 /* lab: timeline */
 .log{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.log li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:2px dashed #1b285040}
-.log li:first-child{border-top:0;padding-top:0}
+.log>li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:2px dashed #1b285040}
+.log>li:first-child{border-top:0;padding-top:0}
 .log p{margin:4px 0 0}
 
 /* launch pad */
@@ -335,24 +339,28 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       </div>
       <div class="toolbox">
         <h3 class="sub">Toolbox</h3>
+        <!-- resume:skills -->
         <div class="tgrid">
-          <div><h4>Deposition &amp; patterning</h4><ul><li>PECVD (SiO₂), following process travelers</li><li>DWL lithography, spin coating</li><li>HMDS priming, O₂ plasma ashing</li></ul></div>
-          <div><h4>Metrology &amp; test</h4><ul><li>Thin-film metrology: Filmetrics, Dektak</li><li>EIS (electrochemical impedance spectroscopy)</li></ul></div>
-          <div><h4>Assembly</h4><ul><li>Reflow and flip-chip assembly</li><li>Soldering</li></ul></div>
-          <div><h4>Electronics &amp; code</h4><ul><li>KiCad</li><li>C, C++; SPI, UART, I2C</li></ul></div>
+          <div><h4>Lab/Process</h4><ul><li>HMDS priming</li><li>Spin coating</li><li>DWL lithography</li><li>O₂ plasma ashing</li><li>PECVD</li><li>Thin film metrology (Filmetrics, Dektak)</li><li>EIS</li><li>Reflow/flip-chip assembly</li><li>Soldering</li></ul></div>
+          <div><h4>PCB/CAD</h4><ul><li>KiCad</li><li>Altium Designer (Altium 365 managed libraries, IPC footprints)</li><li>Fusion 360</li></ul></div>
+          <div><h4>Languages &amp; Protocols</h4><ul><li>C</li><li>C++</li><li>Python</li><li>SPI</li><li>UART</li><li>I2C</li><li>BLE</li><li>MQTT</li></ul></div>
         </div>
+        <!-- /resume:skills -->
       </div>
     </section>
 
     <section id="lab">
       <p class="place">The Lab</p>
       <h2>Experience</h2>
+      <!-- resume:work -->
+      <p class="synced">Synced from my resume · Dec 1, 2026</p>
       <ul class="log">
-        <li><span class="meta">Jul 2026 to now</span><div><h3>MEMS Engineer Intern</h3><span class="meta">Penceive Technologies, a stealth-stage neurotech startup developing an advanced brain probe</span><p>Ran a design of experiments on reflow that got connector and flip-chip attachment to about 99% bridge-free pins. Ran accelerated lifetime testing on polymer microelectrode arrays, validating about 80 days of real-time-equivalent stability.</p><p class="see">See <a href="#reflow">case file 03</a> and <a href="#soak">case file 04</a>.</p></div></li>
-        <li><span class="meta">Nov 2026 to now</span><div><h3>Undergraduate Researcher</h3><span class="meta">OpenNerve, an open-source implantable neuromodulation platform</span><p>Validating and testing the development board, a bench version of the implantable pulse generator.</p></div></li>
-        <li><span class="meta">Mar 2026 to now</span><div><h3>Cleanroom Student Assistant</h3><span class="meta">USC John O'Brien Nanofabrication Laboratory</span><p>Deposited silicon dioxide thin films by PECVD, verified thickness with Filmetrics and Dektak, tracked deposition rate drift across summer runs, and patterned wafers with direct-write lithography.</p><p class="see">See <a href="#pecvd">case file 01</a> and <a href="#litho">case file 02</a>.</p></div></li>
-        <li><span class="meta">Earlier</span><div><h3>Intern</h3><span class="meta">Union Semiconductor</span><p>PCB assembly, RS485 diagnostics, and bench testing.</p></div></li>
+        <li><span class="meta">Jul 2026 to now</span><div><h3>MEMS Engineer Intern</h3><span class="meta">Penceive Technologies Corp.</span><ul class="bul"><li>Eliminated solder bridging in connector and flip-chip electrode array attachment for an advanced brain probe at a stealth-stage neurotech startup, achieving ~99% bridge-free pins with consistent board-to-board results through a design of experiments on reflow temperature, tinning, flux volume, and bake time</li><li>Validated ~80 days of real-time-equivalent stability for the probe's polymer microelectrode arrays against a 3-month target by running accelerated lifetime testing and tracking impedance and phase with EIS</li><li>Prepared wafers for polymer microelectrode array fabrication by performing HMDS priming, spin coating, and O₂ plasma ashing</li><li>Sourced a polyimide curing oven for a $10K production purchase by identifying vendors and benchmarking quotes against performance, cost, and reliability requirements</li></ul><p class="see">See <a href="#reflow">case file 03</a> and <a href="#soak">case file 04</a>.</p></div></li>
+        <li><span class="meta">Mar 2026 to now</span><div><h3>Cleanroom Student Assistant</h3><span class="meta">USC John O'Brien Nanofabrication Laboratory</span><ul class="bul"><li>Developing spin-coat and exposure recipes for two new direct-write lithography photoresists (mr-DWL5, mr-DWL40) in USC's shared cleanroom by researching resist properties and running spin-speed tests to hit target film thicknesses</li><li>Deposited PECVD SiO₂ thin films and characterized deposition rate drift across Summer 2026 runs (0.84–0.88 nm/s), verifying films with Filmetrics and Dektak and logging results so lab users could plan accurate depositions</li><li>Patterned wafers with DWL direct-write lithography and post-exposure development, collecting multi-point alignment data to register writes to existing features</li></ul><p class="see">See <a href="#pecvd">case file 01</a> and <a href="#litho">case file 02</a>.</p></div></li>
+        <li><span class="meta">Nov 2026 to now</span><div><h3>Undergraduate Researcher</h3><span class="meta">OpenNerve</span><ul class="bul"><li>Validating and testing the development board for OpenNerve, an open-source implantable neuromodulation platform, covering its STM32 MCU, BLE, stimulation output, and analog front ends for ECG, EMG, and eCAP recording</li></ul></div></li>
+        <li><span class="meta">Mar 2026 to now</span><div><h3>Student Worker</h3><span class="meta">USC Auxiliaries, Housing Systems and Safety</span><ul class="bul"><li>Kept access permissions aligned with security protocols for 9,000+ residents and staff across USC housing by provisioning and updating role-based keycard credentials in KeyTrak and Watcher</li><li>Turned daily security incident reports into usable operational data by standardizing time-stamped entries in Excel by building, area, and incident type, and reviewing them for trends</li></ul></div></li>
       </ul>
+      <!-- /resume:work -->
       <h3 class="sub">Case files</h3>
       <p>Deeper write-ups of my process and hardware work, with the data behind them.</p>
       <ul class="files">
@@ -367,23 +375,28 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
     <section id="launchpad">
       <p class="place">Launch Pad</p>
       <h2>Teams</h2>
+      <!-- resume:extra -->
       <div class="teams">
-        <div class="team"><h3>USC Rocket Propulsion Lab</h3><span class="meta">Avionics &amp; DAQ Engineer, since November 2025</span><p>Wrote a C++ rangefinder driver for the bare-metal flight computer. Now building miliDAQ, a strain-gauge data acquisition system.</p></div>
-        <div class="team"><h3>USC ASPEN</h3><span class="meta">Diagnostics Engineer, since February 2026</span><p>Plasma diagnostics electronics for the Advanced Spacecraft Propulsion and Energy Lab, including a high-voltage Langmuir probe board in KiCad (<a href="#pcb">case file 05</a>).</p></div>
-        <div class="team"><h3>Formula Electric</h3><span class="meta">PCB design</span><p>Board design in KiCad for the electric race car.</p></div>
+        <div class="team"><h3>USC Rocket Propulsion Lab</h3><span class="meta">Avionics &amp; DAQ Engineer · Nov 2025 to now</span><ul class="bul"><li>Improved measurement stability across all 32 channels of a strain-gauge DAQ board for rocket engine testing by redesigning the bridge completion resistor with a single precision thin-film part, reducing temperature drift ~12×</li><li>Streamlined assembly and debugging of the 107-component DAQ PCB by standardizing silkscreen with design rule checks and prototyping a boxed, numbered per-channel labeling scheme</li><li>Integrated a rangefinder into the rocket's bare-metal flight computer by writing a C++ driver over SPI/I2C and porting ranging logic into the unified flight codebase</li></ul></div>
+        <div class="team"><h3>USC Advanced Spacecraft Propulsion and Energy Lab (ASPEN)</h3><span class="meta">Diagnostics Engineer · Feb 2026 to Nov 2026</span><ul class="bul"><li>Designed a Langmuir probe board in KiCad for measuring plasma in spacecraft thrusters, keeping an OPA454 high-voltage op-amp within its 50 mA current limit and adding thermal vias for ~2 W of heat</li><li>Enabled the DAQ to read probe current at ~35 V common mode by adding an INA149 difference amplifier with its own regulated supply</li></ul><p class="see">See <a href="#pcb">case file 05</a>.</p></div>
       </div>
+      <!-- /resume:extra -->
     </section>
 
     <section id="workshop">
       <p class="place">Workshop</p>
       <h2>Project inventory</h2>
       <ul class="inv">
+<!-- resume:projects -->
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="3" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5"/><path d="M16 10V4M22 10V4M28 10V4M16 40v-6M22 40v-6M28 40v-6M10 16H4M10 22H4M10 28H4M40 16h-6M40 22h-6M40 28h-6" stroke="var(--ink)" stroke-width="2.5"/></svg>
+          <span class="quest">Active quest</span><h3>Tap Desk: IoT Tap-Zone Classifier</h3><span class="meta">Distributed Systems for IoT Course Final Project · Nov 2026 to now</span><p>Building an end-to-end IoT system on a team, in which three piezo sensors under a panel detect taps sampled by an ESP32-S3 ADC at 5 kHz and streamed over MQTT, so that tapping one of three zones triggers an action on a laptop</p><p>Developed the laptop-side Python data pipeline that decodes each 300-sample window, stores it in SQLite, and extracts signal features (peak, energy, arrival time, dominant frequency, and arrival gaps between sensors) to locate each tap</p><p>Training a scikit-learn random forest, compared against k-nearest neighbors, SVM, and two rule-based baselines, with a confidence threshold to reject noise; labeled recording sessions are ongoing so the model can be tested on held-out data</p></li>
+<!-- /resume:projects -->
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--pop)" stroke="var(--ink)" stroke-width="2.5"><rect x="4" y="22" width="7" height="18"/><rect x="14" y="10" width="7" height="30"/><rect x="24" y="16" width="7" height="24"/><rect x="34" y="28" width="7" height="12"/></g></svg>
           <span class="quest">Active quest</span><h3>Audio-reactive LED controller</h3><p>An STM32 samples audio through its ADC, runs an FFT, and drives LEDs from the frequency bands.</p></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="14" width="38" height="16" fill="var(--grass)" stroke="var(--ink)" stroke-width="2.5"/><path d="M9 14v7M15 14v5M21 14v7M27 14v5M33 14v7" stroke="var(--ink)" stroke-width="2.5"/></svg>
           <span class="quest">Active quest</span><h3>PCB reference ruler</h3><p>My first Altium Designer board: a ruler that doubles as a footprint and package reference.</p></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 40V16" stroke="var(--ink)" stroke-width="3"/><circle cx="22" cy="11" r="7" fill="var(--rose)" stroke="var(--ink)" stroke-width="2.5"/><path d="M8 40h28" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
-          <span class="quest">Active quest</span><h3>Single Langmuir probe board</h3><p>A KiCad design for the ASPEN PCB competition that biases a plasma probe and reads back its current. <a href="#pcb">Read the case file</a>.</p></li>
+          <span class="quest done">Completed</span><h3>Single Langmuir probe board</h3><p>A KiCad design for the ASPEN PCB competition that biases a plasma probe and reads back its current. <a href="#pcb">Read the case file</a>.</p></li>
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="var(--sea)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="22" cy="22" rx="19" ry="7" fill="none" stroke="var(--ink)" stroke-width="2.5" transform="rotate(-25 22 22)"/><circle cx="38" cy="13" r="3" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/></svg>
           <span class="quest done">Completed</span><h3>Satellite pass simulation</h3><p>Modeled a sun-synchronous orbit over Canadian ground stations in GMAT, with contact analysis and plots in Python.</p></li>
       </ul>
