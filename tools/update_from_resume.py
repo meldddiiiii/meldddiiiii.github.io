@@ -20,6 +20,7 @@ CASE_LINKS = {
     "Penceive": [("reflow", "03"), ("soak", "04")],
     "Nanofabrication": [("pecvd", "01"), ("litho", "02")],
     "Advanced Spacecraft": [("pcb", "05")],
+    "Tap Desk": [("tapdesk", "06")],
 }
 MONTHS = {m: m[:3] for m in ["January", "February", "March", "April", "May", "June", "July",
                              "August", "September", "October", "November", "December"]}
@@ -212,7 +213,7 @@ def render(data, today):
         lines.append(f'        <li>{icon}\n          {label}<h3>{e(tex(x["org"]))}</h3>'
                      + (f'<span class="meta">{e(sub)} · {e(nice_date(x["dates"]))}</span>' if sub else
                         f'<span class="meta">{e(nice_date(x["dates"]))}</span>')
-                     + "".join(f"<p>{e(tex(i))}</p>" for i in x["items"]) + "</li>")
+                     + "".join(f"<p>{e(tex(i))}</p>" for i in x["items"]) + case_links(tex(x["org"])) + "</li>")
     out["projects"] = "\n".join(lines)
 
     lines = ['        <div class="tgrid">']

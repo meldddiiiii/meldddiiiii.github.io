@@ -141,6 +141,17 @@ h3.sub{font-size:1.35rem;margin:26px 0 8px}
 .bul li{font-size:.95rem}
 .synced{font-weight:800;font-size:.8rem;color:#5a6488;margin:-6px 0 10px}
 .inv .meta{font-size:.8rem}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.flow li{counter-increment:s;position:relative;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.flow li::before{content:counter(s);position:absolute;top:-12px;left:10px;width:22px;height:22px;border-radius:50%;background:var(--sea);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.75rem}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink);background:var(--paper);line-height:1}
+.flow b{font-family:var(--display);font-weight:400;font-size:1.05rem;margin-top:4px}
+.flow span{font-size:.84rem}
+.bars{display:grid;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:.88rem;font-weight:700}
+.bar i{display:block;height:18px;width:var(--w);background:#9db8e8;border:2px solid var(--ink);border-radius:0 6px 6px 0}
+.bar.best i{background:#2a78d6}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
 /* passport nav */
 nav{position:sticky;top:0;z-index:5;padding:14px 0 10px}
 .pass{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--ink);border-radius:16px;padding:8px 12px;list-style:none;margin:0}
@@ -215,7 +226,9 @@ p{margin:0 0 .8em;max-width:65ch}
 footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:center}
 
 @media (max-width:680px){
-  .card,.post,.news,.cgrid,.pcbgrid{grid-template-columns:1fr}
+  .card,.post,.news,.cgrid,.pcbgrid,.flow{grid-template-columns:1fr}
+  .flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}
+  .bar{grid-template-columns:110px 1fr 50px}
   .qinfo{transform:none}
   .log li{grid-template-columns:1fr;gap:2px}
   .pass a span{display:none}.pass a{padding:4px}
@@ -353,7 +366,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <p class="place">The Lab</p>
       <h2>Experience</h2>
       <!-- resume:work -->
-      <p class="synced">Synced from my resume · Dec 1, 2026</p>
+      <p class="synced">Synced from my resume · Dec 30, 2026</p>
       <ul class="log">
         <li><span class="meta">Jul 2026 to now</span><div><h3>MEMS Engineer Intern</h3><span class="meta">Penceive Technologies Corp.</span><ul class="bul"><li>Eliminated solder bridging in connector and flip-chip electrode array attachment for an advanced brain probe at a stealth-stage neurotech startup, achieving ~99% bridge-free pins with consistent board-to-board results through a design of experiments on reflow temperature, tinning, flux volume, and bake time</li><li>Validated ~80 days of real-time-equivalent stability for the probe's polymer microelectrode arrays against a 3-month target by running accelerated lifetime testing and tracking impedance and phase with EIS</li><li>Prepared wafers for polymer microelectrode array fabrication by performing HMDS priming, spin coating, and O₂ plasma ashing</li><li>Sourced a polyimide curing oven for a $10K production purchase by identifying vendors and benchmarking quotes against performance, cost, and reliability requirements</li></ul><p class="see">See <a href="#reflow">case file 03</a> and <a href="#soak">case file 04</a>.</p></div></li>
         <li><span class="meta">Mar 2026 to now</span><div><h3>Cleanroom Student Assistant</h3><span class="meta">USC John O'Brien Nanofabrication Laboratory</span><ul class="bul"><li>Developing spin-coat and exposure recipes for two new direct-write lithography photoresists (mr-DWL5, mr-DWL40) in USC's shared cleanroom by researching resist properties and running spin-speed tests to hit target film thicknesses</li><li>Deposited PECVD SiO₂ thin films and characterized deposition rate drift across Summer 2026 runs (0.84–0.88 nm/s), verifying films with Filmetrics and Dektak and logging results so lab users could plan accurate depositions</li><li>Patterned wafers with DWL direct-write lithography and post-exposure development, collecting multi-point alignment data to register writes to existing features</li></ul><p class="see">See <a href="#pecvd">case file 01</a> and <a href="#litho">case file 02</a>.</p></div></li>
@@ -369,6 +382,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
         <li><a href="#reflow"><span class="num">03</span><span class="quest">Assembly</span><b>Reflow DOE for connector and flip-chip attachment</b><span>A design of experiments that took connector yield from about 80% to 99%.</span></a></li>
         <li><a href="#soak"><span class="num">04</span><span class="quest">Reliability</span><b>Accelerated soak testing of electrode arrays</b><span>43 days in warm saline with EIS tracking, for about 80 days of real-time-equivalent stability.</span></a></li>
         <li><a href="#pcb"><span class="num">05</span><span class="quest">Electronics</span><b>Langmuir probe sweep and current-sense board</b><span>A KiCad plasma diagnostic board with an OPA454 bias sweep and INA149 current sense.</span></a></li>
+        <li><a href="#tapdesk"><span class="num">06</span><span class="quest">IoT</span><b>Tap Desk: a panel that works as buttons</b><span>Piezo taps over MQTT, classified by a random forest at 81.8% on a day it never saw.</span></a></li>
       </ul>
     </section>
 
@@ -389,7 +403,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       <ul class="inv">
 <!-- resume:projects -->
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="3" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5"/><path d="M16 10V4M22 10V4M28 10V4M16 40v-6M22 40v-6M28 40v-6M10 16H4M10 22H4M10 28H4M40 16h-6M40 22h-6M40 28h-6" stroke="var(--ink)" stroke-width="2.5"/></svg>
-          <span class="quest">Active quest</span><h3>Tap Desk: IoT Tap-Zone Classifier</h3><span class="meta">Distributed Systems for IoT Course Final Project · Nov 2026 to now</span><p>Building an end-to-end IoT system on a team, in which three piezo sensors under a panel detect taps sampled by an ESP32-S3 ADC at 5 kHz and streamed over MQTT, so that tapping one of three zones triggers an action on a laptop</p><p>Developed the laptop-side Python data pipeline that decodes each 300-sample window, stores it in SQLite, and extracts signal features (peak, energy, arrival time, dominant frequency, and arrival gaps between sensors) to locate each tap</p><p>Training a scikit-learn random forest, compared against k-nearest neighbors, SVM, and two rule-based baselines, with a confidence threshold to reject noise; labeled recording sessions are ongoing so the model can be tested on held-out data</p></li>
+          <span class="quest">Active quest</span><h3>Tap Desk: IoT Tap-Zone Classifier</h3><span class="meta">Distributed Systems for IoT Course Final Project · Nov 2026 to now</span><p>Building an end-to-end IoT system on a team, in which three piezo sensors under a panel detect taps sampled by an ESP32-S3 ADC at 5 kHz and streamed over MQTT, so that tapping one of three zones triggers an action on a laptop</p><p>Developed the laptop-side Python data pipeline that decodes each 300-sample window, stores it in SQLite, and extracts signal features (peak, energy, arrival time, dominant frequency, and arrival gaps between sensors) to locate each tap</p><p>Training a scikit-learn random forest, compared against k-nearest neighbors, SVM, and two rule-based baselines, with a confidence threshold to reject noise; labeled recording sessions are ongoing so the model can be tested on held-out data</p><p class="see">See <a href="#tapdesk">case file 06</a>.</p></li>
 <!-- /resume:projects -->
         <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--pop)" stroke="var(--ink)" stroke-width="2.5"><rect x="4" y="22" width="7" height="18"/><rect x="14" y="10" width="7" height="30"/><rect x="24" y="16" width="7" height="24"/><rect x="34" y="28" width="7" height="12"/></g></svg>
           <span class="quest">Active quest</span><h3>Audio-reactive LED controller</h3><p>An STM32 samples audio through its ADC, runs an FFT, and drives LEDs from the frequency bands.</p></li>
@@ -598,6 +612,63 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
       </div>
     </section>
 
+    <section id="tapdesk" class="case">
+      <p class="place">Case file 06 · IoT</p>
+      <h2>Tap Desk: a panel that works as buttons</h2>
+      <div class="cgrid">
+        <aside class="qinfo"><h3>Quest info</h3><dl>
+          <div><dt>Where</dt><dd>EE 250, Distributed Systems for IoT (USC)</dd></div>
+          <div><dt>Team</dt><dd>Kenjiro Otake and me</dd></div>
+          <div><dt>My part</dt><dd>Laptop-side Python data pipeline and classifier</dd></div>
+          <div><dt>Hardware</dt><dd>ESP32-S3, 3 piezo discs</dd></div>
+          <div><dt>Stack</dt><dd>ESP-IDF (C), MQTT (Mosquitto), Python, scikit-learn, Flask</dd></div>
+          <div><dt>When</dt><dd>Nov to Dec 2026</dd></div>
+        </dl></aside>
+        <div class="cbody">
+          <div>
+            <h3>What it does</h3>
+            <p>Three piezo discs under a panel pick up taps. An ESP32-S3 catches each tap and sends it over Wi-Fi with MQTT to a laptop, where a trained model decides which zone was tapped: top, left or right. Top plays or pauses music, left goes to the previous track and right skips to the next. The laptop then flashes the board's LED to confirm, and a live web page shows every tap.</p>
+          </div>
+          <ol class="flow" aria-label="How a tap travels through the system">
+            <li><b>Panel</b><span>3 piezo discs, each biased to about 1.3 V, RC-filtered and diode-clamped before the ADC</span></li>
+            <li><b>ESP32-S3</b><span>DMA sampling at 5 kHz per channel; a tap is 6× the noise level and 100 counts, with an 80 ms lockout; sends a 60 ms clip</span></li>
+            <li><b>MQTT</b><span>Password-protected Mosquitto broker on the laptop; tap clips and health go up, LED commands come back</span></li>
+            <li><b>Laptop</b><span>36 features, a random forest, then the action, an SQLite log and the live dashboard</span></li>
+          </ol>
+          <div>
+            <h3>My part: the data pipeline</h3>
+            <p>I built the laptop-side Python pipeline. It decodes each tap clip, stores it in SQLite, and reduces its raw samples to 36 features: each sensor's peak, energy and share of the total energy, its arrival time, its frequency content from an FFT, and the delay between each pair of sensors from cross-correlation. The closest sensor feels a tap first and strongest, so these features capture where the tap landed, and the energy shares stay similar for soft and hard taps.</p>
+            <p>A random forest of 300 trees votes on right, top, left or "none", and any tap with less than 50% of the votes is ignored. "None" is trained as its own class from about 100 non-taps, like setting down a mug or bumping the desk, so random bumps don't trigger actions. We trained on two days of labeled sessions and tested on a third day the model had never seen.</p>
+          </div>
+          <div>
+            <h3>Accuracy on the unseen test day</h3>
+            <div class="bars">
+              <div class="bar best"><span>Random forest</span><i style="--w:81.8%"></i><b>81.8%</b></div>
+              <div class="bar"><span>SVM</span><i style="--w:79.1%"></i><b>79.1%</b></div>
+              <div class="bar"><span>k-nearest neighbors</span><i style="--w:78.2%"></i><b>78.2%</b></div>
+              <div class="bar"><span>Loudest sensor wins</span><i style="--w:50%"></i><b>50.0%</b></div>
+            </div>
+            <p class="cap">Trained on two recording days, tested on a third. The loudest-sensor rule has no way to reject non-taps.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v">81.8%</div><div class="l">overall accuracy on an unseen day</div></div>
+            <div class="stat"><div class="v">36</div><div class="l">features per tap</div></div>
+            <div class="stat"><div class="v">55%</div><div class="l">top zone, the hardest one</div></div>
+          </div>
+          <div>
+            <h3>Findings</h3>
+            <ol class="findings">
+              <li>The random forest won mainly by rejecting non-taps. When it was unsure, it ignored a tap instead of picking the wrong zone.</li>
+              <li>The top zone was the hardest to classify. Its sensor sits closest to the center of the panel, where there's the most play, so it picks up the most signal from bumps and from taps on other zones.</li>
+              <li>The confidence cutoff is a trade-off. At 0.7 the model missed too many real taps, so we settled on 0.5.</li>
+              <li>We planned four sensors, but the fourth didn't fit on the panel, so we redesigned around three. Checking each channel's resting level and noise before writing the detection code saved time later.</li>
+            </ol>
+          </div>
+          <div class="next"><h3>Next experiment</h3><p>Try better sensor placement, or a fourth sensor, to bring up the top zone. Then connect the board to other devices over MQTT, so a tap on a nightstand could adjust the thermostat without getting out of bed.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section id="resume">
       <p class="place">Records Office</p>
       <h2>Resume</h2>
@@ -637,12 +708,13 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   };
   var ids=Object.keys(lines);
   lines.resume="The Records Office. Here's my resume, hot off the printer.";
-  var cases=["pecvd","litho","reflow","soak","pcb"];
-  var cnames={pecvd:"PECVD",litho:"Lithography",reflow:"Reflow DOE",soak:"Soak testing",pcb:"Langmuir board"};
+  var cases=["pecvd","litho","reflow","soak","pcb","tapdesk"];
+  var cnames={pecvd:"PECVD",litho:"Lithography",reflow:"Reflow DOE",soak:"Soak testing",pcb:"Langmuir board",tapdesk:"Tap Desk"};
   lines.pecvd="Case file 01. My PECVD runs, and the time I played detective on the lab's calibration log.";
   lines.litho="Case file 02. Dose tests and alignment marks on the direct-write laser. Plastic tweezers only!";
   lines.reflow="Case file 03. Solder bridges were my nemesis, so I ran experiments until they gave up.";
   lines.soak="Case file 04. I gave electrode arrays a very long, very warm saltwater bath, for science.";
+  lines.tapdesk="Case file 06. My desk is a music remote now. Tap the top to pause, if the random forest believes you.";
   lines.pcb="Case file 05. My plasma probe board. Plasma is the same stuff that runs the PECVD!";
   var pages=ids.concat(["resume"]).concat(cases), back=document.getElementById("back");
   var names={about:"Town Hall",lab:"The Lab",launchpad:"Launch Pad",workshop:"Workshop",theatre:"Theatre",lighthouse:"Lighthouse"};
@@ -650,6 +722,7 @@ footer{color:#fff;font-weight:600;font-size:.9rem;padding:0 0 40px;text-align:ce
   var moods={happy:"Cheerful",focus:"In the zone",hyped:"Hyped",sleepy:"Sleepy",curious:"Curious"};
   var events=[
     ["I found a 10k resistor on the beach. Finders keepers.",{f:5,j:10}],
+    ["I tapped my desk to skip a song. The random forest agreed.",{j:10,f:5}],
     ["My oxide film came out of the PECVD right at target thickness. Chef's kiss.",{f:10,j:15}],
     ["The spin coater flung photoresist a little too enthusiastically. Recoating.",{j:-10,f:5}],
     ["I've been staring at a wafer under the microscope for an hour. The patterns are so pretty.",{f:15,e:-10}],
